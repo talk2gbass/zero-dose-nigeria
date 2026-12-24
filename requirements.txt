@@ -1,0 +1,6 @@
+# Python packages for scripts/python/zero_dose_etl_pipeline_national.py
+# Tested with Python 3.14.10
+pandas==3.1.1
+numpy==2.5.5
+python-dateutil==4.0.0
+tzdata==2026.6

@@ -1,0 +1,33 @@
+# ---- DHS data: NEVER commit (child-level, household-identifying, DHS terms) ----
+data/*
+!data/README.md
+*.dta
+*.DTA
+*.sav
+*.rds
+*.rda
+
+# ---- R session files (.RData can hold the full child-level data frame) ----
+.RData
+.Rhistory
+.Rapp.history
+.Rproj.user/
+.httr-oauth
+
+# ---- Python ----
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# ---- Old versions and editor/OS clutter ----
+old scripts/
+.DS_Store
+Thumbs.db
+~$*
+.vscode/
+.idea/
+
+# outputs/ is deliberately NOT ignored: it holds aggregate results only
+# (tables, figures, prevalence and odds-ratio files). Child-level data lives
+# only in data/, which is ignored above.
