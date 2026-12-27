@@ -1,7 +1,7 @@
 # Analysis log: North West Zone
 
 - **Run:** north_west
-- **Date:** 2026-12-24 23:16
+- **Date:** 2026-12-27 15:03
 
 ## Result at a glance
 
@@ -21,7 +21,9 @@
 
 The model includes: Maternal Education Level, Household Wealth Quintile, Residential Locality, Distance to Health Facility, Clinical Care at Delivery, Received Antenatal Care (ANC), Gender of Child.
 
-Sensitivity check: refitting on the 1,429 children with every factor known (instead of all 1,483) changes no adjusted odds ratio by more than 16%. Estimates are in adjusted_odds_ratios_complete_case.csv.
+Events per coefficient: 855 Zero-Dose children (65.8 per coefficient) and 628 Vaccinated children (48.3 per coefficient), for 13 estimated coefficients. A commonly used rule of thumb in logistic regression is at least 10 events per estimated coefficient (Peduzzi et al., 1996). The smaller value, 48.3, meets this rule of thumb.
+
+Sensitivity check: refitting on the 1,429 children with every factor known (instead of all 1,483) changes the adjusted odds ratios by up to 16%. The largest change is for Maternal Education: Higher (vs No Edu). Estimates are in adjusted_odds_ratios_complete_case.csv.
 
 ## Things to be aware of
 

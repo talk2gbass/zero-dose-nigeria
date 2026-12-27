@@ -1,7 +1,7 @@
 # Analysis log: South South Zone
 
 - **Run:** south_south
-- **Date:** 2026-12-24 23:17
+- **Date:** 2026-12-27 17:01
 
 ## Result at a glance
 
@@ -21,11 +21,18 @@
 
 The model includes: Maternal Education Level, Household Wealth Quintile, Residential Locality, Distance to Health Facility, Clinical Care at Delivery, Received Antenatal Care (ANC), Gender of Child.
 
-Sensitivity check: refitting on the 428 children with every factor known (instead of all 527) changes no adjusted odds ratio by more than 111%. Estimates are in adjusted_odds_ratios_complete_case.csv.
+Events per coefficient: 69 Zero-Dose children (7.7 per coefficient) and 458 Vaccinated children (50.9 per coefficient), for 9 estimated coefficients. A commonly used rule of thumb in logistic regression is at least 10 events per estimated coefficient (Peduzzi et al., 1996). The smaller value, 7.7, is below this rule of thumb but above this pipeline's minimum of 5, so the model was fitted. Interpret its estimates with caution.
+
+Merged categories: with the original (unmerged) categories there would have been 5.3 events per coefficient (below the rule of thumb of 10), so household wealth was merged from five groups into three (Poorest/Poorer, Middle, Richer/Richest); and maternal education was merged from four groups into two (No Education/Primary, Secondary/Higher). The merged categories are used in the final model (Table 2, Figure 1, Figure 2 and adjusted_odds_ratios.csv). The number of coefficients falls from 13 to 9. The model with the original categories is kept as a sensitivity check in adjusted_odds_ratios_full_categories.csv.
+
+Sensitivity check: refitting on the 428 children with every factor known (instead of all 527) changes the adjusted odds ratios by up to 79%. The largest change is for Clinical Facility Delivery (vs Home/Other). Estimates are in adjusted_odds_ratios_complete_case.csv.
+
+Sensitivity check (original categories): the same model with the original categories has 5.3 events per coefficient, so its estimates are less stable. For the factors that were not merged, refitting with the original categories changes the adjusted odds ratios by up to 13% (largest: Received ANC (vs No ANC)). The estimates for the merged factors cannot be compared directly, because their groups are different. Estimates are in adjusted_odds_ratios_full_categories.csv.
 
 ## Things to be aware of
 
 - Table 1 p-values for Maternal Education, Household Wealth Quintile are approximate, because some groups contain very few children. Treat them as a guide, not an exact value.
+- Only 7.7 children in the smaller outcome group per estimated coefficient (rule of thumb: at least 10). The model was still fitted, but estimates may be unstable and confidence intervals wide. Interpret with caution.
 - Map label positions are approximate, because the map uses longitude/latitude coordinates. The colours and values on the map are not affected.
 
 ## What was produced
@@ -43,6 +50,7 @@ Sensitivity check: refitting on the 428 children with every factor known (instea
 | Adjusted odds ratios (CSV) | Produced | analysis_ready_data/model_estimates/ |
 | Figure 2: vulnerability spectrum | Produced | figures/ and analysis_ready_data/model_estimates/ |
 | Complete-case sensitivity model (CSV) | Produced | analysis_ready_data/model_estimates/ |
+| Original-categories sensitivity model (CSV) | Produced | analysis_ready_data/model_estimates/ |
 
 ## Where to find the files
 

@@ -70,12 +70,14 @@ Blank predictor values become the `Unknown` level in the R script.
 
 | Column | Meaning |
 |---|---|
-| `Characteristics`, `Category` | Factor and level. Reference level reads `... (Reference)`. |
-| `aOR` | Adjusted odds ratio as text; `1.00 (Ref.)` for the reference level. |
+| `Characteristics`, `Category` | Factor and level. Reference level reads `... (Reference)`. If categories were merged, the levels are the merged groups (for example `Poorest/Poorer`, `Secondary/Higher`) and the heading reads `Wealth Index (quintiles combined)`. |
+| `aOR` | Adjusted odds ratio as text; `1.00 (Ref.)` for the reference level. `Not in model` replaces it for a factor that was left out of the model. |
 | `CI_95`, `Lower CI_95`, `Upper CI_95` | 95% confidence interval as text and split; `Reference` for the reference row. |
 | `P_Value` | p-value as text. |
 
 The `Unknown` groups are **not** shown in Table 2 (their estimates are not interpreted). They are in `adjusted_odds_ratios_<region>.csv`.
+
+The Word version has footnotes that explain what was left out, what was merged and why, the events per coefficient, the `Unknown` group, and the distance wording. See `METHODOLOGY.md`, section 8.
 
 ### `analysis_ready_data/prevalence/`
 
@@ -106,16 +108,19 @@ The `Unknown` groups are **not** shown in Table 2 (their estimates are not inter
 
 ### `analysis_ready_data/model_estimates/`
 
-**`adjusted_odds_ratios_<region>.csv`**: main model, fitted on all children. Includes the `Unknown` rows.
-**`adjusted_odds_ratios_complete_case_<region>.csv`**: sensitivity model, same model fitted only on children with every predictor known (`model_sample == 1`). Same columns:
+**`adjusted_odds_ratios_<region>.csv`**: main (final) model, fitted on all children. Includes the `Unknown` rows. If categories were merged, this is the merged model.
+**`adjusted_odds_ratios_complete_case_<region>.csv`**: sensitivity model, same model fitted only on children with every predictor known (`model_sample == 1`). It uses the same merged groups as the final model.
+**`adjusted_odds_ratios_full_categories_<region>.csv`**: written only when categories were merged. The same model with the original (unmerged) categories. A factor that had to be merged to stay in the model cannot be estimated with its original groups, so it has no rows here. Compare it with the final model to see how much the merging changes the other estimates.
+
+All three have the same columns:
 
 | Column | Meaning |
 |---|---|
-| `Characteristics`, `Category` | Factor and level (the reference level has no row). |
-| `report_label` | Short label used in the forest plot, for example `Maternal Education: Primary (vs No Edu)`. |
+| `Characteristics`, `Category` | Factor and level (the reference level has no row). For merged factors the level is the merged group, for example `Secondary/Higher`. |
+| `report_label` | Short label used in the forest plot, for example `Maternal Education: Primary (vs No Edu)` or, after merging, `Maternal Education: Secondary/Higher (vs No Education/Primary)`. |
 | `aOR`, `Lower`, `Upper` | Adjusted odds ratio and 95% CI (plain numbers). |
 
-A factor left out of the model because of complete separation (too few children in some group) has no rows. The reason is in the analysis log.
+A factor left out of the model because of complete separation (a group with no Zero-Dose or no Vaccinated children) has no rows, and its whole set of levels is absent. The reason is in the analysis log and the Table 2 footnote.
 
 **`predicted_probabilities_by_persona_<region>.csv`**: one row per example profile, sorted lowest to highest.
 
@@ -124,7 +129,7 @@ A factor left out of the model because of complete separation (too few children 
 | `Persona`, `Profile` | Name and plain-language description of the example child. |
 | `Probability`, `Probability_pct` | Predicted probability of being zero-dose (0-1 and 0-100). |
 | `Rank_low_to_high` | 1 = lowest predicted probability. |
-| remaining columns | The factor settings that define the profile (for example `maternal_education`, `wealth_index`, `is_rural`, `distance_barrier`, `facility_delivery`, `received_anc`, `is_female`). |
+| remaining columns | The factor settings that define the profile (for example `maternal_education`, `wealth_index`, `is_rural`, `distance_barrier`, `facility_delivery`, `received_anc`, `is_female`). If categories were merged, education and wealth hold the merged group. |
 
 ### `analysis_ready_data/spatial/`
 
@@ -140,7 +145,7 @@ A factor left out of the model because of complete separation (too few children 
 
 ### `figures/` and `analysis_note/`
 
-- `Figure_1_Forest_Plot_<region>.png`, `Figure_2_Risk_Vulnerability_Spectrum_<region>.png`, `Figure_3_Spatial_Prevalence_Map_<region>.png`
+- `Figure_1_Forest_Plot_<region>.png`, `Figure_2_Risk_Vulnerability_Spectrum_<region>.png`, `Figure_3_Spatial_Prevalence_Map_<region>.png`. Figures 1 and 2 carry no explanatory text inside the image (set `FIGURE_NOTES_IN_IMAGE <- TRUE` in the R script to add it). The notes are in the Table 2 footnote and the analysis log.
 - `<region>_analysis_log.md`: plain-language record of who is in the analysis, what was produced, what was left out and why. Read it first.
 
 ### `outputs/<run_label>/run_manifest.json`

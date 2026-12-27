@@ -3,8 +3,8 @@ message: "If you use this pipeline, please cite it as below. Cite the Nigeria DH
 title: "zero-dose-nigeria: survey-weighted analysis of zero-dose immunization in Nigeria (NDHS 2023-24)"
 type: software
 authors:
-  - family-names: "Godwin"
-    given-names: "Jibrin"
+  - family-names: "Jibrin"
+    given-names: "Godwin"
 repository-code: "https://github.com/talk2gbass/zero-dose-nigeria"
 license: MIT
 version: "1.0.0"

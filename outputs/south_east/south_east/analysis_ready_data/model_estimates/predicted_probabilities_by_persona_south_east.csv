@@ -1,0 +1,5 @@
+"Persona","Profile","Probability","Probability_pct","Rank_low_to_high","maternal_education","wealth_index","is_rural","distance_barrier","facility_delivery","received_anc","is_female"
+"Advantaged Baseline","Urban, Richer/Richest, Distance Not a Big Problem, Received ANC, Facility Delivery",0.0626032850499064,6.26032850499064,1,"Higher","Richer/Richest","Urban","Not a big problem","Clinical Facility","Received ANC","Female"
+"Simple Rural Disadvantage","Rural, Poorest/Poorer, Distance Not a Big Problem, Received ANC, Facility Delivery",0.0664002913121529,6.64002913121529,2,"Higher","Poorest/Poorer","Rural","Not a big problem","Clinical Facility","Received ANC","Female"
+"Compounded Social Exclusion","Rural, Poorest/Poorer, Distance Not a Big Problem, No ANC, Facility Delivery",0.245630320677315,24.5630320677315,3,"No Education","Poorest/Poorer","Rural","Not a big problem","Clinical Facility","No ANC","Female"
+"Triple Jeopardy","Rural, Poorest/Poorer, Distance a Big Problem, No ANC, Home/Other",0.305725816792747,30.5725816792747,4,"No Education","Poorest/Poorer","Rural","Big problem","Home/Other","No ANC","Female"

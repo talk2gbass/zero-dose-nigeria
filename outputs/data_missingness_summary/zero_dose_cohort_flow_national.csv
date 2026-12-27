@@ -1,0 +1,17 @@
+step,unweighted_n,weighted_n,removed_at_this_step
+All children in the raw file,27783,28728.4,
+After removing 'abroad' (state code 96),27783,28728.4,0
+In the selected zone(s)/state(s),27783,28728.4,0
+Living children (b5 == 1),25577,26286.8,2206
+"Living children aged 12-23 months (b5 == 1, b19 12-23)",4937,5121.0,20640
+"  of which: no usable answer on h3 or h51 (counted as zero-dose, kept)",23,25.7,
+  of which: at least one unknown predictor (kept; left out of the complete-case sensitivity model only),373,350.1,
+Cleaned file written (descriptive sample and main regression - nobody removed),4937,5121.0,0
+"  complete-case, step by step: known mother's education (-0 children)",4937,5121.0,
+"  complete-case, step by step: known distance to facility (-0 children)",4937,5121.0,
+"  complete-case, step by step: known place of delivery (-0 children)",4937,5121.0,
+"  complete-case, step by step: known antenatal care (-373 children)",4564,4770.9,
+"  complete-case, step by step: known wealth index (-0 children)",4564,4770.9,
+"  complete-case, step by step: known residence (-0 children)",4564,4770.9,
+"  complete-case, step by step: known child's sex (-0 children)",4564,4770.9,
+Complete-case sensitivity sample (every predictor known),4564,4770.9,373

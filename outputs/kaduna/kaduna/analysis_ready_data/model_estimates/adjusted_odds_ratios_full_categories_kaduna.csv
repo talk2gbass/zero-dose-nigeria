@@ -1,0 +1,11 @@
+"Characteristics","Category","report_label","aOR","Lower","Upper"
+"Household Wealth Quintile","Poorer","Wealth Quintile: Poorer (vs Poorest)",0.860548028677083,0.226607214272445,3.26795822470892
+"Household Wealth Quintile","Middle","Wealth Quintile: Middle (vs Poorest)",0.484039110692949,0.111705122672059,2.09743165824413
+"Household Wealth Quintile","Richer","Wealth Quintile: Richer (vs Poorest)",0.356758979182354,0.086196307240392,1.4765942219807
+"Household Wealth Quintile","Richest","Wealth Quintile: Richest (vs Poorest)",0.341237605288085,0.0388324209968844,2.99860529612845
+"Residential Locality","Rural","Rural Locality (vs Urban)",1.1779337798734,0.398870067233815,3.47864656626007
+"Distance to Health Facility","Big problem","Distance to Facility: Big problem (vs Not a big problem)",1.09217716190317,0.403203311789384,2.95843540493029
+"Clinical Care at Delivery","Clinical Facility","Clinical Facility Delivery (vs Home/Other)",0.265714827912939,0.0801161203949368,0.881275446498838
+"Received Antenatal Care (ANC)","Received ANC","Received ANC (vs No ANC)",0.174009196929645,0.070692149473671,0.42832479761246
+"Gender of Child","Female","Female Child (vs Male)",0.763775250954766,0.369097499322779,1.58048384245722
+"Received Antenatal Care (ANC)","Unknown","ANC: Unknown - not asked or don't know (vs No ANC)",0.548294433929326,0.0709822159299682,4.23524093097461

@@ -1,7 +1,7 @@
 # Analysis log: Selected Regions: Kano, Sokoto, Nigeria
 
 - **Run:** kano_sokoto
-- **Date:** 2026-12-24 23:13
+- **Date:** 2026-12-27 15:07
 
 ## Result at a glance
 

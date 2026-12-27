@@ -1,0 +1,8 @@
+"state_code","state_name","zero_dose_percentage","zero_dose_se_percentage","total_children_sampled","actual_zero_dose_cases"
+"1","Sokoto",86.55,3.53,210,181
+"2","Zamfara",82.62,3.75,145,117
+"3","Katsina",39.81,4.69,202,81
+"4","Jigawa",34.29,4.46,208,76
+"10","Kano",42.42,4.26,271,117
+"11","Kaduna",45.61,5.1,221,101
+"12","Kebbi",84.03,2.76,226,182

@@ -34,7 +34,7 @@ import pandas as pd
 # know how to split the combined cohort back into per-region models.
 # =================================================================================================
 
-SELECTIONS = [ {"type": "zone", "code": 5} ]  #South South only
+SELECTIONS = "national"  # The whole country at once
 # ==============================================================================================
 # VERIFIED REFERENCE TABLES
 # Pulled directly from this project's NGKR8BFL.dta value labels

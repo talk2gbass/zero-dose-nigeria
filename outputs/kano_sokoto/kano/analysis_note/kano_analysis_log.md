@@ -1,7 +1,7 @@
 # Analysis log: Kano State
 
 - **Run:** kano_sokoto
-- **Date:** 2026-12-24 23:14
+- **Date:** 2026-12-27 15:07
 
 ## Result at a glance
 
@@ -21,7 +21,13 @@
 
 The model includes: Maternal Education Level, Household Wealth Quintile, Residential Locality, Distance to Health Facility, Clinical Care at Delivery, Received Antenatal Care (ANC), Gender of Child.
 
-Sensitivity check: refitting on the 255 children with every factor known (instead of all 271) changes no adjusted odds ratio by more than 18%. Estimates are in adjusted_odds_ratios_complete_case.csv.
+Events per coefficient: 117 Zero-Dose children (10.6 per coefficient) and 154 Vaccinated children (14.0 per coefficient), for 11 estimated coefficients. A commonly used rule of thumb in logistic regression is at least 10 events per estimated coefficient (Peduzzi et al., 1996). The smaller value, 10.6, meets this rule of thumb.
+
+Merged categories: with the original (unmerged) categories there would have been 9.0 events per coefficient (below the rule of thumb of 10), so household wealth was merged from five groups into three (Poorest/Poorer, Middle, Richer/Richest). The merged categories are used in the final model (Table 2, Figure 1, Figure 2 and adjusted_odds_ratios.csv). The number of coefficients falls from 13 to 11. The model with the original categories is kept as a sensitivity check in adjusted_odds_ratios_full_categories.csv.
+
+Sensitivity check: refitting on the 255 children with every factor known (instead of all 271) changes the adjusted odds ratios by up to 28%. The largest change is for Maternal Education: Higher (vs No Edu). Estimates are in adjusted_odds_ratios_complete_case.csv.
+
+Sensitivity check (original categories): the same model with the original categories has 9.0 events per coefficient, so its estimates are less stable. For the factors that were not merged, refitting with the original categories changes the adjusted odds ratios by up to 74% (largest: Maternal Education: Higher (vs No Edu)). The estimates for the merged factors cannot be compared directly, because their groups are different. Estimates are in adjusted_odds_ratios_full_categories.csv.
 
 ## Things to be aware of
 
@@ -42,6 +48,7 @@ Sensitivity check: refitting on the 255 children with every factor known (instea
 | Adjusted odds ratios (CSV) | Produced | analysis_ready_data/model_estimates/ |
 | Figure 2: vulnerability spectrum | Produced | figures/ and analysis_ready_data/model_estimates/ |
 | Complete-case sensitivity model (CSV) | Produced | analysis_ready_data/model_estimates/ |
+| Original-categories sensitivity model (CSV) | Produced | analysis_ready_data/model_estimates/ |
 
 ## Where to find the files
 

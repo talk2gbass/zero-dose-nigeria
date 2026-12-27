@@ -1,13 +1,13 @@
 # Analysis log: Sokoto State
 
 - **Run:** kano_sokoto
-- **Date:** 2026-12-24 23:14
+- **Date:** 2026-12-27 15:08
 
 ## Result at a glance
 
 **Finished, with notes.** Nothing crashed. Please read the notes below before using the results.
 
-**A regression model was fitted for Sokoto State, with 1 factor(s) left out.** See the model section below.
+**No regression model was fitted for Sokoto State.** There are too few children in the smaller outcome group for the number of factors.
 
 ## Who is in this analysis
 
@@ -19,16 +19,9 @@
 
 ## Regression model (Table 2, Figures 1 and 2)
 
-The model includes: Household Wealth Quintile, Residential Locality, Distance to Health Facility, Clinical Care at Delivery, Received Antenatal Care (ANC), Gender of Child.
+Even after merging categories as far as the pipeline allows, there would be only 3.6 children in the smaller outcome group per estimated coefficient (the minimum for fitting a model is 5). Fitting it anyway would give unreliable estimates.
 
-These factors were left out of Sokoto State's model because there were too few children in some groups to measure their effect reliably:
-
-- **Maternal Education Level**: Primary (5 children, none were Vaccinated); Higher (2 children, none were Vaccinated).
-
-A factor is left out when one of its groups has no Zero-Dose children (or no Vaccinated children), because the model then cannot calculate a trustworthy effect for it.
-Table 1 still shows how these factors are distributed among Zero-Dose and Vaccinated children.
-
-Sensitivity check: refitting on the 207 children with every factor known (instead of all 210) changes no adjusted odds ratio by more than 30%. Estimates are in adjusted_odds_ratios_complete_case.csv.
+Table 1, the prevalence files and the map are still produced. To fit a model anyway, set `EPV_MODE <- "warn"` in the script, or lower `MIN_EPV_FLOOR`.
 
 ## Things to be aware of
 
@@ -47,12 +40,11 @@ Sensitivity check: refitting on the 207 children with every factor known (instea
 | State-level rates and overall prevalence (CSV) | Produced | analysis_ready_data/spatial/ and analysis_ready_data/prevalence/ |
 | Figure 3: prevalence map | Produced | figures/ |
 | Prevalence by characteristic (CSV) | Produced | analysis_ready_data/prevalence/ |
-| Regression model | Produced | Survey-weighted logistic regression. |
-| Table 2: regression results (Word + CSV) | Produced | tables/ |
-| Figure 1: forest plot | Produced | figures/ |
-| Adjusted odds ratios (CSV) | Produced | analysis_ready_data/model_estimates/ |
-| Figure 2: vulnerability spectrum | Produced | figures/ and analysis_ready_data/model_estimates/ |
-| Complete-case sensitivity model (CSV) | Produced | analysis_ready_data/model_estimates/ |
+| Table 2: regression results (Word + CSV) | Skipped | Events per coefficient (3.6) is below the minimum of 5. |
+| Figure 1: forest plot | Skipped | Events per coefficient (3.6) is below the minimum of 5. |
+| Adjusted odds ratios (CSV) | Skipped | Events per coefficient (3.6) is below the minimum of 5. |
+| Figure 2: vulnerability spectrum | Skipped | Events per coefficient (3.6) is below the minimum of 5. |
+| Complete-case sensitivity model (CSV) | Skipped | Events per coefficient (3.6) is below the minimum of 5. |
 
 ## Other technical messages
 

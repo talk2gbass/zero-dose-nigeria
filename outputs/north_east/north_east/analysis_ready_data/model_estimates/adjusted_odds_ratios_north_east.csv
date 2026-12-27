@@ -1,0 +1,14 @@
+"Characteristics","Category","report_label","aOR","Lower","Upper"
+"Maternal Education Level","Primary","Maternal Education: Primary (vs No Edu)",0.426750806707328,0.212399526648429,0.857423055027801
+"Maternal Education Level","Secondary","Maternal Education: Secondary (vs No Edu)",0.384033306845254,0.230131129325501,0.64085889292231
+"Maternal Education Level","Higher","Maternal Education: Higher (vs No Edu)",0.10476733808409,0.017599354493042,0.623670324588638
+"Household Wealth Quintile","Poorer","Wealth Quintile: Poorer (vs Poorest)",1.52880971033355,0.955859716721663,2.44519053321579
+"Household Wealth Quintile","Middle","Wealth Quintile: Middle (vs Poorest)",1.21549828374652,0.68978162186465,2.14188959369033
+"Household Wealth Quintile","Richer","Wealth Quintile: Richer (vs Poorest)",1.19726527351739,0.64630216183596,2.21791635525196
+"Household Wealth Quintile","Richest","Wealth Quintile: Richest (vs Poorest)",0.291542439090823,0.0611073976011083,1.39094442126079
+"Residential Locality","Rural","Rural Locality (vs Urban)",0.57154490089053,0.378432061255222,0.863202691258384
+"Distance to Health Facility","Big problem","Distance to Facility: Big problem (vs Not a big problem)",1.12411349763267,0.712235143032187,1.77417692446391
+"Clinical Care at Delivery","Clinical Facility","Clinical Facility Delivery (vs Home/Other)",0.757274904918518,0.527106272650142,1.08795002331528
+"Received Antenatal Care (ANC)","Received ANC","Received ANC (vs No ANC)",0.16271022487836,0.0976566033392138,0.271099100057843
+"Gender of Child","Female","Female Child (vs Male)",0.789096543214041,0.56314851546701,1.10570007273477
+"Received Antenatal Care (ANC)","Unknown","ANC: Unknown - not asked or don't know (vs No ANC)",0.274571218158653,0.117469353346225,0.641778912487299

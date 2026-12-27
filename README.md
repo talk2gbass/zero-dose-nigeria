@@ -17,7 +17,7 @@ following the DHS convention, and is kept in the analysis.
 For each selected region the pipeline writes:
 
 - **Table 1**: weighted characteristics of vaccinated and zero-dose children (Word and CSV).
-- **Table 2**: survey-weighted logistic regression, adjusted odds ratios (Word and CSV).
+- **Table 2**: survey-weighted logistic regression, adjusted odds ratios (Word and CSV). In small regions some categories are merged automatically, and the footnote says which.
 - **Figures**: forest plot, risk-vulnerability personas, and a state-level prevalence map.
 - **Analysis-ready CSVs**: prevalence, odds ratios, persona probabilities and state rates, usable in Power BI, QGIS, Excel or R.
 - **An analysis log** in plain language: who is in the analysis, what was produced, what was left out and why.
@@ -83,7 +83,19 @@ Each different selection gets its own folder, so runs never overwrite one anothe
 - **Predictors:** maternal education, household wealth quintile, residence (urban/rural), distance to a health facility (mother's report), place of delivery, antenatal care, and child's sex.
 - **Unknown values** stay as an explicit `Unknown` group, so every table uses the same children as the DHS tables. A complete-case model is fitted as a sensitivity check.
 - **Design:** survey-weighted logistic regression (`quasibinomial`) accounting for clusters, strata and weights.
+- **Small regions:** the script counts events per coefficient (children in the smaller outcome group divided by the number of estimated coefficients). Below the common rule of thumb of 10, wealth and then education are merged into fewer groups, and the merged model is the final model. A factor with an empty group (for example, no zero-dose children among a small education group) is kept by merging when possible, instead of being dropped. Below a floor of 5 no model is fitted. The original-category model is saved as a sensitivity check.
 - **Full detail:** see [`METHODOLOGY.md`](METHODOLOGY.md).
+
+## Settings you can change
+
+At the top of the R script (see [`METHODOLOGY.md`](METHODOLOGY.md), section 8):
+
+| Setting | Default | What it does |
+|---|---|---|
+| `EPV_MODE` | `"collapse"` | `"collapse"` merges categories when events per coefficient is low. `"warn"` never merges or skips; it only reports the ratio. |
+| `MIN_EPV` | 10 | Rule of thumb for events per coefficient. |
+| `MIN_EPV_FLOOR` | 5 | Below this, even after merging, no model is fitted for the region. |
+| `FIGURE_NOTES_IN_IMAGE` | `FALSE` | `TRUE` prints explanatory notes under Figures 1 and 2. The default keeps the images clean. |
 
 ## License
 

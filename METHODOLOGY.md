@@ -94,7 +94,7 @@ For `m14`, the codes 8 and 9 are **real visit counts** and are never treated as 
 - **Distance to a health facility** (`v467d`, the mother's answer to whether distance is a problem when she needs medical help for herself). Code 1 "Big problem" is coded as the barrier (`distance_barrier = 1`). Codes 0 "No problem" and 2 "Not a big problem" are both coded 0 and labelled **"Not a big problem"**. This is a self-reported perception, not a measured distance.
 - **Facility delivery** (`m15`). Clinical facilities are explicit code lists: public sector 21-27; private sector 31, 32, 35-38; NGO and faith-based 41, 42, 46. Codes 33 (pharmacy) and 34 (patent and proprietary medicine vendors) are deliberately **excluded** even though they sit inside the private-sector range, because neither is a legitimate childbirth facility. Faith-based facilities count as clinical delivery. The reference group (`Home/Other`) is home deliveries and any other code.
 - **Antenatal care.** `received_anc = 1` if `m14 > 0`.
-- **Reference categories.** No Education, Poorest, Urban, Not a big problem, Home/Other, No ANC, Male.
+- **Reference categories.** No Education, Poorest, Urban, Not a big problem, Home/Other, No ANC, Male. Where categories are merged (section 8.2), the first merged group is the reference: No Education/Primary and Poorest/Poorer.
 
 ## 6. Survey design
 
@@ -120,17 +120,58 @@ svyglm(is_zero_dose ~ maternal_education + wealth_index + is_rural +
 ```
 
 - `quasibinomial`, not `binomial`, is the standard choice for survey-weighted logistic regression.
-- Coefficients are exponentiated to give adjusted odds ratios (aOR) with 95% Wald confidence intervals on the log-odds scale. Reference rows read `1.00 (Ref.)`, with `Reference` in the interval and p-value cells so no cell looks missing.
+- Coefficients are exponentiated to give adjusted odds ratios (aOR) with 95% Wald confidence intervals on the log-odds scale. Reference rows read `1.00 (Ref.)`, with `Reference` in the interval and p-value cells so no cell looks missing. A factor that is not in the model shows `Not in model` in place of the reference row.
 - There is no multilevel model.
 
 **Stability safeguards.** Small regions can break a regression, so the script checks the data before and after fitting, and records every decision in the analysis log:
 
 - **Advisory check:** a category with fewer than 10 children triggers a caution that estimates may be unstable.
-- **Separation check:** a predictor with a category in which one outcome group is empty (no zero-dose or no vaccinated child) is left out of the model, and the log explains why.
+- **Separation check:** a predictor with a category in which one outcome group is empty (no zero-dose or no vaccinated child) cannot be estimated. For education and wealth the pipeline first tries to merge the groups (section 8.2). If the factor still has an empty group after merging, or cannot be merged (the two-group factors), the **whole factor** is left out of the model. The footnote under Table 2 and the analysis log name the factor and the group that caused it, and Table 2 shows "Not in model" for that factor.
 - **Post-fit check:** a coefficient with an implausibly large size (absolute value above 10 on the log-odds scale) removes that predictor, and the model is refitted.
 - The `Unknown` group never causes a predictor to be removed.
 
-A rough rule of thumb is at least 10 zero-dose children per estimated coefficient. The script does not enforce it, so check it for small regions.
+### 8.1 Events per coefficient
+
+For each region the script counts the children in each outcome group (Zero-Dose and Vaccinated) and divides each count by the number of estimated coefficients (intercept excluded, `Unknown` levels included). The smaller of the two ratios is the one that matters, and both are reported in the analysis log.
+
+A commonly used rule of thumb in logistic regression is at least 10 events per estimated coefficient (Peduzzi et al., 1996). Later work found that problems are often modest between about 5 and 9 events per variable (Vittinghoff and McCulloch, 2007), and no single number is a strict cut-off. The pipeline therefore uses two limits, both set at the top of the R script:
+
+| Setting | Default | Meaning |
+|---|---|---|
+| `MIN_EPV` | 10 | Rule of thumb. Below it, categories are merged (section 8.2) and the log carries a caution. |
+| `MIN_EPV_FLOOR` | 5 | Minimum for fitting a model. Below it, even after every merge, no adjusted model is fitted for the region. Table 1, the prevalence files and the map are still produced. |
+
+The counts are of children, not of survey clusters, so they do not reflect the loss of information caused by the clustered design. Read the ratio as a guide, not as a guarantee.
+
+### 8.2 Merged categories
+
+`EPV_MODE` (default `"collapse"`) controls what happens. With `"warn"` nothing is merged or skipped, and the log only reports the ratio.
+
+The merges are a fixed list in the script (`EPV_COLLAPSE_STEPS`). They depend only on counts, never on the estimates, and are the same for every analyst:
+
+| Order | Factor | Original groups | Merged groups |
+|---|---|---|---|
+| 1 | Household wealth | Poorest, Poorer, Middle, Richer, Richest | Poorest/Poorer, Middle, Richer/Richest |
+| 2 | Maternal education | No Education, Primary, Secondary, Higher | No Education/Primary, Secondary/Higher |
+
+`Unknown` groups are never merged. Table 1 and the prevalence files always keep the original DHS categories.
+
+**Merging for events per coefficient.** If the ratio is 10 or more, nothing is merged. Otherwise the merges are applied in order, stopping as soon as the ratio reaches 10 or the list runs out.
+
+**Merging to rescue a factor.** If a factor has a group with no Zero-Dose (or no Vaccinated) children, it cannot be estimated and would be left out entirely. Before that happens, the pipeline tries the merge for that factor. If the merged groups are no longer empty, the factor stays in the model with the merged groups. If keeping it would push events per coefficient below `MIN_EPV_FLOOR`, the factor is left out instead, and the log says so.
+
+**The merged model is the final model.** Table 2, Figure 1, Figure 2 and `adjusted_odds_ratios_<region>.csv` all come from it. The first merged group of a factor is its reference group, so reference groups differ from regions where nothing was merged. The footnote under Table 2 states what was merged and why. Odds ratios for merged factors cannot be compared directly with those from regions that used the original groups.
+
+**Sensitivity checks written when merging happened.**
+
+- `adjusted_odds_ratios_full_categories_<region>.csv`: the same model with the original categories. A factor that was rescued by merging cannot be estimated with its original groups, so it is absent from this file.
+- `adjusted_odds_ratios_complete_case_<region>.csv`: fitted on children with every factor known, using the same merged groups as the final model.
+
+**Worked examples** (NDHS 2023-24 runs).
+
+- *South South:* 69 Zero-Dose children. With the original groups the model has 13 coefficients (5.3 per coefficient). Merging wealth and then education gives 9 coefficients (7.7 per coefficient). This is below 10 but above the floor of 5, so the model is fitted and the log asks for caution.
+- *Kaduna:* the Higher education group has 21 children, none Zero-Dose. Education would have been left out. Merged into Secondary/Higher it stays in the model, which raises the model to 11 coefficients (9.2 per coefficient). Wealth is then merged as well, giving 9 coefficients (11.2 per coefficient).
+- *North West:* 855 Zero-Dose children and 13 coefficients (65.8 per coefficient). Nothing is merged.
 
 ## 9. Prevalence and confidence intervals
 
@@ -138,14 +179,16 @@ Percentages are survey-weighted means. Their 95% confidence intervals use the `"
 
 ## 10. Figures
 
-- **Figure 1, forest plot.** Adjusted odds ratios on a log axis, in a fixed logical order (child sex, ANC, delivery place, distance, locality, wealth, education) so that levels of the same factor stay together. `Unknown` groups are not drawn. A single label table (`coef_lookup`) feeds the figure, Table 2 and the CSV, so labels cannot drift apart.
+- **Figure 1, forest plot.** Adjusted odds ratios on a log axis, in a fixed logical order (child sex, ANC, delivery place, distance, locality, wealth, education) so that levels of the same factor stay together. `Unknown` groups are not drawn. Long row labels are wrapped onto two or three lines, and the axis marks double each time (0.125, 0.25, 0.5, 1, 2, 4) so they are evenly spaced on the log scale. A single label table (`coef_lookup`) feeds the figure, Table 2 and the CSV, so labels cannot drift apart. When categories were merged, the labels follow the merged groups.
 - **Figure 2, personas.** Four illustrative profiles, each a model-based predicted probability of being zero-dose (not an observed subgroup). All are girls.
   1. Advantaged Baseline: Higher education, Richest, Urban, distance not a big problem, facility delivery, received ANC
   2. Simple Rural Disadvantage: Higher education, Poorest, Rural, distance not a big problem, facility delivery, received ANC
   3. Compounded Social Exclusion: No education, Poorest, Rural, distance not a big problem, facility delivery, no ANC
   4. Triple Jeopardy: No education, Poorest, Rural, distance a big problem, home delivery, no ANC
 
-  Personas are unnumbered and sorted by predicted probability. If factors are left out of a regional model, the profile text shortens. If fewer than three distinct profiles remain, the figure is skipped and the log says so.
+  Personas are unnumbered and sorted by predicted probability. If factors are left out of a regional model, the profile text shortens. If categories were merged, each profile uses the merged group (for example, Higher education becomes Secondary/Higher and Poorest becomes Poorest/Poorer). If fewer than three distinct profiles remain, the figure is skipped and the log says so.
+
+  **Figures are clean images.** Explanatory text (what was merged, what was left out) is not printed inside Figures 1 and 2, because text in an image cannot be edited. It is in the Table 2 footnote and the analysis log. Set `FIGURE_NOTES_IN_IMAGE <- TRUE` in the R script to print it under the figures as well.
 - **Figure 3, map.** State-level weighted zero-dose prevalence joined to the admin-1 shapefile by lower-cased state name (`adm1_name`). This is a name match, not a code match, so it is sensitive to spelling differences (for example, "Federal Capital Territory" is spelled in full to match). If the shapefile is missing, the map is skipped and every data file is still written.
 
 ## 11. Outputs and reproducibility
@@ -160,12 +203,17 @@ Percentages are survey-weighted means. Their 95% confidence intervals use the `"
 - **Recall.** Where there was no card, vaccination status depends on the mother's memory.
 - **Unknown vaccination status counts as zero-dose.** This is the DHS convention. It is usually a small share (under 0.5% in the Northwest run), but it can slightly inflate zero-dose prevalence, and the analysis log reports the count for every region.
 - **Unknown predictor groups are not interpreted.** In particular, the antenatal-care `Unknown` mixes "don't know" and "not asked", so its estimate has no single meaning.
-- **Small regions.** A single state can have few zero-dose children, which gives wide intervals and sometimes forces a predictor out of the model. The analysis log lists what was left out and why.
+- **Small regions.** A single state can have few zero-dose children, which gives wide intervals. The pipeline then merges categories (section 8.2), which makes the estimates less detailed (for example, wealth in three groups instead of five) and not directly comparable with regions that kept the original groups. Even after merging, a region can stay below the rule of thumb of 10 events per coefficient, and its estimates should be read with caution. A factor with an empty group that cannot be rescued is left out. The analysis log lists what was merged or left out and why.
 - **Self-reported distance.** `distance_barrier` reflects perception, not measured travel distance.
 - **Regional scope.** Estimates apply to the selected area and should not be generalised to other areas without re-running the pipeline there.
 - **Name-matching map join.** Re-verify the join if you change the shapefile source.
 - **Design assumption.** Regional designs assume strata nest within the selected states and zones (section 6).
 
-## 13. Author
+## 13. References
+
+- Peduzzi P, Concato J, Kemper E, Holford TR, Feinstein AR. A simulation study of the number of events per variable in logistic regression analysis. *J Clin Epidemiol*. 1996;49(12):1373-1379.
+- Vittinghoff E, McCulloch CE. Relaxing the rule of ten events per variable in logistic and Cox regression. *Am J Epidemiol*. 2007;165(6):710-718.
+
+## 14. Author
 
 Jibrin Godwin. Methodology documented alongside the pipeline to support independent reproduction and review.
